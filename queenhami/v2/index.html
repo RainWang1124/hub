@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe5d5">
+<title>金丝熊queen</title>
+<style>
+:root{--cream:#f1e8da;--paper:#fbf7ef;--tan:#dfcfb4;--brown:#634a39;--olive:#858044;--line:#8d825d;--ink:#392f27;--muted:#897e70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif}
+.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:var(--paper);position:relative;padding-bottom:86px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 15px}
+.brand{font-size:21px;font-weight:700;letter-spacing:2px}
+.brand span{color:var(--olive)}
+.menu{border:1px solid #ded3c1;background:#fffaf2;border-radius:20px;padding:7px 12px;font-size:12px}
+.hero{margin:0 16px;background:#e9decb;border-radius:6px;padding:25px 20px 17px;min-height:330px;position:relative;overflow:hidden}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--olive)}
+h1{font-size:29px;line-height:1.45;letter-spacing:2px;margin:12px 0 6px}
+.hero p{font-size:12px;color:#776b5d;line-height:1.9;margin:0;max-width:250px}
+.hamster-art{display:block;width:170px;height:145px;margin:12px auto 0}
+.hero-note{font-size:10px;letter-spacing:2px;color:#80745f;text-align:center}
+.section{padding:22px 20px 5px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.section h2{font-size:18px;letter-spacing:2px;margin:0}
+.en{font:10px Georgia;color:#978a73;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{background:#fffdf8;border:1px solid #e9dfd0;padding:15px 14px;min-height:112px;position:relative}
+.card .icon{font-size:22px;color:var(--olive)}
+.card h3{font-size:14px;margin:7px 0 4px;letter-spacing:1px}
+.card p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.checkin-card{padding:24px 22px 22px;min-height:145px}
+.checkin-card h3{font-size:20px;line-height:1.45;margin:0 42px 10px 0;letter-spacing:1px}
+.checkin-card p{font-size:14px;line-height:1.8;margin-right:30px}
+.arrow{position:absolute;right:13px;top:14px;color:#a99a80}
+.notice{margin:14px 20px;background:#eee5d7;padding:13px 14px;font-size:11px;line-height:1.8}
+.notice b{color:var(--olive);margin-right:8px}
+.article{display:flex;gap:12px;align-items:center;background:#fffdf8;border-bottom:1px solid #eee5d8;padding:12px 0}
+.thumb{width:65px;height:58px;background:#e8ddca;display:grid;place-items:center;font-size:25px}
+.article b{font-size:12px}
+.article small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.page{display:none}
+.page.active{display:block}
+.subhero{margin:5px 16px 18px;padding:24px 20px;background:#e9decb}
+.subhero .kicker{display:block}
+.subhero h1{font-size:26px;margin:8px 0}
+.subhero p{font-size:12px;color:#746856;line-height:1.8}
+.list{padding:0 20px}
+.listitem{padding:16px 3px;border-bottom:1px solid #e8dfd2;display:flex;gap:13px;align-items:center}
+.listitem .icon{font-size:23px;color:var(--olive);width:30px}
+.listitem b{font-size:13px}
+.listitem small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.disclaimer{margin:18px 20px;padding:13px;background:#f0eadd;color:#756b5d;font-size:10px;line-height:1.8}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);height:70px;background:#806b56;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tab{border:0;background:none;color:#e9dfd0;font:10px inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}
+.tab span{font-size:20px;line-height:1}
+.tab.active{color:#fff;font-weight:bold}
+
+/* 奶油纸张 + 粗笔触插画：手绘感来自画面，不来自卡片描边 */
+:root{--cream:#ded7c2;--paper:#efead2;--tan:#f1dfb8;--brown:#4b3023;--olive:#a96f32;--line:#4b3023;--ink:#39271f;--muted:#7d6d61}
+body{background:#d8d1bd}
+.app{background:#efead2;overflow:hidden}
+header{padding:21px 22px 14px}
+.brand{font-family:"KaiTi","STKaiti",serif;color:#3f2a21;font-size:22px;transform:rotate(-.5deg)}
+.brand span{color:#a96f32;font-style:italic}
+.menu{border:0;background:#fffdf7;border-radius:999px;padding:8px 14px;color:#4b3023;box-shadow:0 4px 12px #5b40200c;font-family:inherit}
+.hero{margin:0 16px;padding:24px 24px 15px;min-height:430px;background:#fffdf8;border:0;border-radius:24px;box-shadow:0 7px 20px #624b3010;overflow:hidden}
+.hero:before{content:"✦";position:absolute;right:42px;top:80px;color:#a96f32;font-size:18px;transform:rotate(8deg)}
+.hero:after{content:"·  ✦";position:absolute;right:24px;top:118px;color:#4b3023;font-size:13px;letter-spacing:8px;transform:rotate(-5deg)}
+.hero h1{font-family:"KaiTi","STKaiti",serif;color:#442d23;font-size:32px;line-height:1.32;margin:11px 0 7px;transform:rotate(-.6deg)}
+.hero p{font-size:13px;line-height:1.8;color:#76675c}
+.hamster-art{display:block;width:290px;height:220px;margin:2px auto -2px;filter:none}
+.hero-note{font-family:"KaiTi","STKaiti",serif;color:#5b4133;font-size:11px;letter-spacing:2.5px;transform:rotate(-.4deg)}
+.kicker,.en{color:#a96f32;font-weight:700}
+.section{padding:24px 20px 3px}
+.section-head{margin-bottom:14px}
+.section h2{font-family:"KaiTi","STKaiti",serif;font-size:22px;color:#443027;transform:rotate(-.5deg)}
+.section h2:after{display:none}
+.card{border:0;box-shadow:0 6px 18px #624b3010;border-radius:20px;background:#fffdf8}
+.card:after{display:none}
+.checkin-card{padding:24px;min-height:134px;background:#fffdf8;overflow:hidden;text-align:left!important}
+.checkin-card:before{display:none;content:none}
+.checkin-card h3{font-family:"KaiTi","STKaiti",serif;font-size:23px;line-height:1.35;color:#432d23;margin:4px 0 10px}
+.checkin-card p{font-size:12px;line-height:1.75;color:#79695e;margin:0;max-width:none;padding-right:44px}
+.checkin-card:after{display:block;content:"→";position:absolute;right:23px;bottom:22px;width:33px;height:33px;border-radius:50%;background:#efd9ad;color:#4b3023;font:700 19px/33px sans-serif;text-align:center}
+.arrow{display:none}
+.notice{margin:19px 20px;background:#e8c88f;color:#4b3023;padding:15px 17px;border:0;border-radius:17px;box-shadow:none;transform:none}
+.notice b{color:#4b3023;margin-right:9px}
+.article{margin:0 0 12px;padding:12px;background:#fffdf8;border:0;border-radius:18px;box-shadow:0 5px 15px #624b3010}
+.article:nth-of-type(even){transform:none}
+.thumb{width:66px;height:58px;background:#f0dfbb;color:#4b3023;border:0;border-radius:15px;font-family:"KaiTi","STKaiti",serif;font-size:24px}
+.photo-thumb{overflow:hidden;padding:0}
+.photo-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.subhero{margin:5px 16px 20px;padding:25px 22px 30px;background:#fffdf8;border:0;border-radius:22px;box-shadow:0 6px 18px #624b3010;position:relative;overflow:hidden}
+.subhero:after{content:"✦  〰";position:absolute;right:20px;bottom:14px;color:#a96f32;letter-spacing:5px;transform:rotate(-6deg)}
+.subhero h1{font-family:"KaiTi","STKaiti",serif;color:#443027}
+.list{padding:0 20px;display:grid;gap:11px}
+.listitem{padding:15px 16px;border:0;background:#fffdf8;border-radius:17px;box-shadow:0 5px 14px #624b300d;min-height:62px}
+.listitem:nth-child(even){border-radius:17px;transform:none}
+.listitem .icon{color:#6a4936;text-align:center;font-family:"KaiTi","STKaiti",serif}
+.listitem b{font-size:14px;color:#443027}
+.listitem input[type="checkbox"]{appearance:none;width:22px;height:22px;flex:0 0 22px;border:2px solid #5a3b2b;border-radius:50%;background:#fffdf8;display:grid;place-content:center}
+.listitem input[type="checkbox"]:checked{background:#e7c47f}
+.listitem input[type="checkbox"]:checked:after{content:"✓";color:#4b3023;font-weight:700;font-size:16px;line-height:1}
+.foodnote,.formrow textarea{border:0!important;border-radius:13px!important;background:#f4e6c7!important;font-family:inherit}
+.formrow{padding:16px!important;background:#efdcb4;border:0;border-radius:18px}
+.disclaimer{padding:15px 17px;background:#efdcb4;border:0;border-radius:17px}
+.tabs{height:74px;background:#fffdf8;border:0;box-shadow:0 -5px 18px #624b3014;border-radius:24px 24px 0 0;padding-top:6px}
+.tab{color:#8b7a6d}
+.tab span{width:34px;height:28px;display:grid;place-items:center;border-radius:10px;font-size:18px}
+.tab.active{color:#4b3023}
+.tab.active span{background:#e8c88f;color:#4b3023;box-shadow:none;font-weight:700}
+
+/* 照料页：参考图中的标题、探头小熊与单张折叠菜单 */
+#care{padding:0 0 24px}
+.care-hero{height:118px;margin:4px 20px 0;position:relative;display:flex;align-items:center;padding:0 12px;z-index:1}
+.care-hero h1{font-family:"KaiTi","STKaiti",serif;font-size:36px;font-weight:500;letter-spacing:2px;color:#38271f;margin:0;transform:rotate(-.4deg)}
+.care-hamster{position:absolute;right:2px;bottom:-12px;width:122px;height:112px;z-index:3}
+.care-panel{position:relative;z-index:2;margin:0 20px 24px;padding:10px 28px 12px;background:#fffdf8;border-radius:28px;box-shadow:0 6px 18px #624b3008}
+.care-item{border-bottom:1px solid #eee8dc}
+.care-item:last-child{border-bottom:0}
+.care-toggle{width:100%;min-height:82px;padding:0;border:0;background:transparent;color:#392a23;display:grid;grid-template-columns:38px 1fr 22px;align-items:center;gap:13px;text-align:left;font-family:inherit;cursor:pointer}
+.care-icon{width:29px;height:29px;stroke:#a16d2c;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.care-title{font-size:21px;letter-spacing:.5px}
+.care-chevron{width:10px;height:10px;border-right:1.8px solid #8e8679;border-bottom:1.8px solid #8e8679;transform:rotate(45deg);transition:transform .2s ease;justify-self:end;margin-right:2px;margin-top:-5px}
+.care-item.open .care-chevron{transform:rotate(225deg);margin-top:6px}
+.care-detail{display:none;margin:-7px 22px 0 51px;padding:0 0 24px;color:#776a5e;font-size:15px;font-weight:600;line-height:1.85;letter-spacing:.3px}
+.care-item.open .care-detail{display:block}
+.care-link .care-toggle{min-height:94px}
+.care-link-copy{display:flex;flex-direction:column;gap:7px}
+.care-link-copy small{font-size:11px;color:#8b7b6e;font-weight:600;letter-spacing:.2px}
+.care-link .care-chevron{transform:rotate(-45deg);margin-top:0}
+
+/* 笼舍布置详情页 */
+#cage{padding:0 0 26px}
+.cage-hero{margin:4px 16px 20px;padding:20px 20px 25px;background:#fffdf8;border-radius:24px;box-shadow:0 7px 20px #624b3010;position:relative;overflow:hidden}
+.cage-hero:after{content:"✦  〰";position:absolute;right:20px;bottom:15px;color:#a96f32;letter-spacing:5px;transform:rotate(-6deg)}
+.cage-hero h1{font-family:"STHupo","华文琥珀","YouYuan","幼圆",sans-serif;font-weight:400;font-size:29px;line-height:1.35;margin:14px 0 9px;color:#432d23;letter-spacing:1px}
+.cage-hero p{font-size:13px;font-weight:600;line-height:1.85;color:#78695e;margin:0;max-width:390px}
+.cage-wrap{padding:0 20px}
+.cage-section-title{display:flex;justify-content:space-between;align-items:flex-end;margin:25px 2px 13px}
+.cage-section-title h2{font-family:"STHupo","华文琥珀","YouYuan","幼圆",sans-serif;font-weight:400;font-size:21px;margin:0;color:#432d23;letter-spacing:.5px}
+.cage-section-title span{font-family:"Comic Sans MS","YouYuan","幼圆",sans-serif;font-size:9px;font-weight:700;color:#a96f32;letter-spacing:1.5px}
+.cage-gallery{display:grid;grid-template-columns:1.18fr .82fr;grid-template-rows:118px 118px;gap:10px}
+.cage-photo{margin:0;position:relative;overflow:hidden;border-radius:20px;background:#e8d8b7;box-shadow:0 6px 16px #624b3010}
+.cage-photo:first-child{grid-row:1/3}
+.cage-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.cage-photo:nth-child(1) img{object-position:49% center}
+.cage-photo:nth-child(2) img{object-position:center}
+.cage-photo:nth-child(3) img{object-position:54% 48%}
+.cage-photo figcaption{position:absolute;left:9px;bottom:9px;background:#fffaf0e8;color:#493329;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:700;box-shadow:0 3px 8px #3f2a2012}
+.blogger-card{background:#efdcb4;border-radius:22px;padding:19px 19px 18px;position:relative;overflow:hidden}
+.blogger-card:after{content:"♡";position:absolute;right:17px;top:10px;color:#c58d49;font:26px "Comic Sans MS",sans-serif;transform:rotate(9deg)}
+.blogger-card h3{font-size:17px;color:#432d23;margin:0 36px 9px 0}
+.blogger-card p{font-size:12px;font-weight:600;color:#705f52;line-height:1.8;margin:0}
+.setup-list{display:grid;gap:10px}
+.setup-step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:#fffdf8;border-radius:18px;padding:15px 16px;box-shadow:0 5px 14px #624b300d}
+.setup-num{width:36px;height:36px;border-radius:50%;background:#e8c88f;color:#4b3023;display:grid;place-items:center;font:700 13px "Comic Sans MS",sans-serif}
+.setup-step b{display:block;font-size:14px;color:#443027;margin:1px 0 5px}
+.setup-step p{font-size:11px;font-weight:600;color:#7c6c60;line-height:1.7;margin:0}
+.cage-tips{margin-top:12px;padding:17px 18px;background:#fff8e9;border-radius:20px;box-shadow:0 5px 14px #624b300d}
+.cage-tips b{display:block;font-size:14px;color:#443027;margin-bottom:9px}
+.cage-tips ul{margin:0;padding-left:18px;color:#75655a;font-size:11px;font-weight:600;line-height:1.85}
+.photo-credit{margin:13px 3px 0;color:#9a8c80;font-size:9px;font-weight:600;line-height:1.6}
+.photo-credit a{color:#8f693e;text-decoration:none}
+
+/* 圆润可爱的字体系统 */
+body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",sans-serif}
+.brand,.hero h1,.section h2,.checkin-card h3,.subhero h1,.care-hero h1,.care-title{font-family:"STHupo","华文琥珀","YouYuan","幼圆",sans-serif;font-weight:400}
+.brand span,.kicker,.en,.hero-note{font-family:"Comic Sans MS","YouYuan","幼圆",sans-serif}
+.article b,.listitem b,.tab{font-family:"YouYuan","幼圆","Microsoft YaHei UI",sans-serif}
+.hero p,.checkin-card p,.notice,.card p,.article small,.subhero p,.listitem small,.disclaimer,.care-detail{font-weight:600}
+@media(min-width:700px){body{padding:20px}
+.app{box-shadow:0 10px 40px #5a453226;border-radius:30px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">金丝熊<span> queen</span>
+</div>
+<button class="menu">☰　菜单</button>
+</header>
+<div class="page active" id="home">
+<section class="hero">
+<div class="kicker">— WELCOME TO OUR LITTLE WORLD —</div>
+<h1>和金丝熊一起<br>慢慢生活</h1>
+<p>从第一天相遇，到每一个平凡日常。<br>在这里，认真学习如何照顾好小小的它。</p>
+<svg class="hamster-art" viewBox="0 0 320 225" xmlns="http://www.w3.org/2000/svg" aria-label="戴厨师帽端着点心的手绘金丝熊">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="8" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale=".8" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs>
+<g stroke="#3f2a20" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+<path fill="#fffdf8" d="M118 60q-11-12-2-24 7-8 18-3 2-15 17-17 15-1 20 12 14-7 25 4 10 12-4 27l-3 9-67-1z"/>
+<path fill="none" d="M123 62q30 9 63 0"/>
+<path fill="#d49a55" d="M111 82q-15-24-31-5-12 16 10 30m104-24q15-24 31-4 11 17-11 29"/>
+<path fill="#fffdf8" d="M94 132q-3-54 58-62 64-8 78 49 8 34-10 64H103q-13-24-9-51z"/>
+<path fill="#e8bd7b" stroke="none" d="M98 109q18-32 51-29 25 3 27 24 2 25-27 38-30 12-51-7z"/>
+<path fill="#3f2a20" stroke="none" d="M130 115q0-6 6-6t6 6q0 6-6 6t-6-6zm58-2q0-6 6-6t6 6q0 6-6 6t-6-6z"/>
+<path fill="#3f2a20" d="M162 132q7-6 14 0-2 8-7 8t-7-8z"/>
+<path fill="none" d="M169 140v8m0 0q-8 8-16 1m16-1q8 8 16 0"/>
+<path fill="#fffdf8" d="M109 156q-18 1-25 16-5 12 7 17 15 6 34-8m91-27q20 2 25 17 4 12-8 17-16 5-33-9"/>
+<path fill="#d49a55" d="M129 171h80l-7 25h-67z"/>
+<path fill="#f1cf92" d="M139 164q-4-18 9-19 8-1 12 8 5-15 17-10 8 3 7 13 12-9 20 0 5 6 1 13h-67z"/>
+</g>
+<g filter="url(#rough)" fill="none" stroke="#3f2a20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 205q132 5 270 0" stroke-width="6"/>
+<path d="M46 172h30l-4 25H51z" stroke-width="5"/>
+<path d="M54 171q-3-16 9-18 12 2 8 18m5 7q18-1 15 11-2 8-17 6" stroke-width="5"/>
+<path d="M253 177q9-18 20 0m-10-15q1-8 9-9" stroke-width="4"/>
+</g>
+<g fill="#a96f32"><path d="M52 112l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M268 91l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+</svg>
+<div class="hero-note">A LITTLE HAMSTER · A LOT OF LOVE</div>
+</section>
+<section class="section">
+<div class="section-head">
+<h2>今日照料打卡</h2>
+<span class="en">DAILY CHECK-IN</span>
+</div>
+<button class="card checkin-card" style="width:100%;text-align:left" onclick="go('checkin')">
+<span class="arrow">↗</span>
+<h3>记录今天的小日常</h3>
+<p>喂食、换水、清理和体重，一起养成安心照料习惯。</p>
+</button>
+</section>
+<div class="notice">
+<b>今日公告</b> 新手指南已更新，和小熊一起开启安心生活　→</div>
+<section class="section">
+<div class="section-head">
+<h2>最新文章</h2>
+<span class="en">LATEST NOTES</span>
+</div>
+<div class="article">
+<div class="thumb">⌂</div>
+<div>
+<b>第一次布置笼子，从这些细节开始</b>
+<small>新手指南 · 约 4 分钟阅读</small>
+</div>
+</div>
+<div class="article">
+<div class="thumb photo-thumb">
+<img src="assets/hamster-strawberry.png" alt="小动物吃草莓">
+</div>
+<div>
+<b>金丝熊的日常饮食小笔记</b>
+<small>饮食建议 · 温柔科学养护</small>
+</div>
+</div>
+</section>
+</div>
+<div class="page" id="checkin">
+<div class="subhero">
+<button class="menu" onclick="go('home')" style="margin-bottom:14px">← 返回</button>
+<span class="kicker">DAILY CHECK-IN</span>
+<h1>今日照料打卡</h1>
+<p id="todayLabel">
+</p>
+</div>
+<div class="list">
+<label class="listitem">
+<input type="checkbox" class="check"> 已喂主粮</label>
+<label class="listitem">
+<input type="checkbox" class="check"> 今日辅食<input class="foodnote" placeholder="吃了什么？">
+</label>
+<label class="listitem">
+<input type="checkbox" class="check"> 已更换饮水</label>
+<label class="listitem">
+<input type="checkbox" class="check"> 已清理尿砂区</label>
+<label class="listitem">
+<input type="checkbox" class="check"> 已观察精神与食欲</label>
+<div class="formrow" style="display:block;width:100%;margin:18px 0 14px">今日备注<textarea id="dailyNote" rows="4" style="display:block;width:100%;height:110px;background:#fff;margin-top:10px;padding:12px;border:1px solid #ded3c1;border-radius:8px;box-sizing:border-box" placeholder="记下今天的小发现…">
+</textarea>
+</div>
+<button class="menu" style="display:block;width:100%;margin:18px 0 30px;padding:13px" onclick="saveCheckin()">保存</button>
+<p id="savedMsg">
+</p>
+</div>
+</div>
+<div class="page" id="care">
+<div class="care-hero">
+<h1>日常照料</h1>
+<svg class="care-hamster" viewBox="0 0 130 118" xmlns="http://www.w3.org/2000/svg" aria-label="抱着瓜子的金丝熊">
+<path d="m10 66 2.4 5.3 5.4 2.4-5.4 2.4-2.4 5.3-2.4-5.3-5.4-2.4 5.4-2.4zM119 48l2 4.4 4.5 2-4.5 2-2 4.4-2-4.4-4.5-2 4.5-2z" fill="#a96f32"/>
+<g stroke="#4b3023" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="36" cy="25" r="14" fill="#c99258"/>
+<circle cx="36" cy="25" r="7.5" fill="#e6bd80" stroke="none"/>
+<circle cx="94" cy="25" r="14" fill="#c99258"/>
+<circle cx="94" cy="25" r="7.5" fill="#e6bd80" stroke="none"/>
+<path d="M22 118c-1-18-1-42 2-61 3-23 18-36 41-36s38 13 41 36c3 19 3 43 2 61z" fill="#fffdf8"/>
+<path d="M27 60c1-20 13-33 32-36 7 7 10 17 9 29-1 17-12 26-29 26-8-3-12-9-12-19z" fill="#e8bd76" stroke="none"/>
+<ellipse cx="46" cy="59" rx="4" ry="5.5" fill="#4b3023" stroke="none"/>
+<ellipse cx="84" cy="59" rx="4" ry="5.5" fill="#4b3023" stroke="none"/>
+<path d="M60 72q5-5 10 0-1 7-5 7t-5-7z" fill="#4b3023" stroke="none"/>
+<path d="M65 79v5m-9 2q5 3 9-2 4 5 9 2" fill="none" stroke-width="3.4"/>
+<path d="M29 98q12-4 25 6m47-6q-12-4-25 6" fill="none"/>
+<path d="M54 103q4-6 9-2m13 2q-4-6-9-2" fill="none" stroke-width="4"/>
+<path d="M59 91c0-8 5-13 10-9 7 6 8 18 1 27-7-1-11-8-11-18z" fill="#75675d"/>
+<path d="m66 85 5 19" fill="none" stroke="#b9afa5" stroke-width="3.2"/>
+</g>
+</svg>
+</div>
+<div class="care-panel">
+<div class="care-item care-link">
+<button class="care-toggle" onclick="go('cage')" aria-label="打开笼子布置详情页">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="M3 12.5 14 3l11 9.5v12H3z"/><path d="M9 24V13h10v11M7 11h14"/></svg>
+<span class="care-link-copy"><span class="care-title">笼子布置</span><small>照片参考 · 博主推荐 · 新手步骤</small></span><span class="care-chevron"></span>
+</button>
+</div>
+<div class="care-item">
+<button class="care-toggle" onclick="toggleCare(this)" aria-expanded="false">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="M6 25 20 5M9 21 4 18m8-1-5-3m8-1-5-3m9 0 4-1m-1 5 4-1M19 8l1-5 4 3-1 5"/></svg>
+<span class="care-title">饮食搭配</span><span class="care-chevron"></span>
+</button>
+<div class="care-detail">以营养均衡的主粮为基础，辅食少量添加，并每天更换干净饮水。</div>
+</div>
+<div class="care-item">
+<button class="care-toggle" onclick="toggleCare(this)" aria-expanded="false">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="m3 9 11-6 11 6-11 6zM3 14l11 6 11-6M3 19l11 6 11-6"/></svg>
+<span class="care-title">垫料选择</span><span class="care-chevron"></span>
+</button>
+<div class="care-detail">选择低粉尘、无香味的安全垫料，并铺出足够厚度，方便小熊打洞藏身。</div>
+</div>
+<div class="care-item">
+<button class="care-toggle" onclick="toggleCare(this)" aria-expanded="false">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="m5 20 4 3 13-15-4-3zM17 6l4 4m-13 9-4 1-1 4 4 1 3-3"/></svg>
+<span class="care-title">日常清洁</span><span class="care-chevron"></span>
+</button>
+<div class="care-detail">每天清理尿砂区和变质食物，分区换垫料，尽量保留熟悉气味以减少压力。</div>
+</div>
+<div class="care-item">
+<button class="care-toggle" onclick="toggleCare(this)" aria-expanded="false">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="M3 18h8l4 5 2-3h5l3-4-3-3-5 3-3-2-5 1z"/><path d="M13 8c0-4 6-5 7-1 2-4 7-2 6 2-1 3-6 6-6 6s-6-3-7-7z"/></svg>
+<span class="care-title">上手互动</span><span class="care-chevron"></span>
+</button>
+<div class="care-detail">先用气味和食物建立信任，让小熊主动靠近；不要追抓，也不要在睡觉时打扰。</div>
+</div>
+<div class="care-item">
+<button class="care-toggle" onclick="toggleCare(this)" aria-expanded="false">
+<svg class="care-icon" viewBox="0 0 28 28"><path d="M8 5c3 0 4 3 3 7l-1 5H5l-1-6c0-4 1-6 4-6zM20 12c3 0 4 3 4 6l-1 6h-5l-1-5c-1-4 0-7 3-7z"/><path d="M6 20h4m8 6h5"/></svg>
+<span class="care-title">行为解读</span><span class="care-chevron"></span>
+</button>
+<div class="care-detail">了解打洞、藏食、磨牙和夜间活动等天性，结合食欲与精神状态观察异常变化。</div>
+</div>
+</div>
+</div>
+<div class="page" id="cage">
+<section class="cage-hero">
+<button class="menu" onclick="go('care')">← 返回照料</button>
+<h1>把笼子布置成<br>小熊喜欢的家</h1>
+<p>不用一次塞满漂亮装饰，先把打洞、躲藏、奔跑和觅食这几件事照顾好，再慢慢添上属于你们的小细节。</p>
+</section>
+<main class="cage-wrap">
+<div class="cage-section-title">
+<h2>布置灵感</h2><span>COZY HOME IDEAS</span>
+</div>
+<div class="cage-gallery">
+<figure class="cage-photo"><img src="assets/cage-natural-1.jpg" alt="自然原木风金丝熊笼舍布置"><figcaption>丰富探索区</figcaption></figure>
+<figure class="cage-photo"><img src="assets/cage-natural-2.jpg" alt="深垫料和木屋组成的金丝熊笼舍"><figcaption>深垫料区</figcaption></figure>
+<figure class="cage-photo"><img src="assets/cage-natural-3.jpg" alt="带沙浴和躲避屋的自然风笼舍"><figcaption>沙浴觅食区</figcaption></figure>
+</div>
+<p class="photo-credit">照片仅作布置灵感参考，来源：<a href="https://www.hamsterwelfare.com/" target="_blank" rel="noreferrer">Hamster Welfare</a></p>
+
+<div class="cage-section-title">
+<h2>博主私藏公式</h2><span>MY SETUP NOTE</span>
+</div>
+<article class="blogger-card">
+<h3>先分区，再把动线连起来</h3>
+<p>我习惯把一侧留给厚垫料和睡窝，另一侧放跑轮、沙浴和饮水。中间用软木、隧道或小桥连接，让小熊夜里可以顺着路线探索，又不会每走两步就撞到东西。</p>
+</article>
+
+<div class="cage-section-title">
+<h2>新手这样摆</h2><span>4 EASY STEPS</span>
+</div>
+<div class="setup-list">
+<div class="setup-step"><span class="setup-num">01</span><div><b>先铺出能打洞的厚垫料</b><p>至少留出一块明显的深垫料区，轻轻压实，让隧道不容易塌。</p></div></div>
+<div class="setup-step"><span class="setup-num">02</span><div><b>把睡窝放在安静角落</b><p>选择不透光的躲避屋，入口不要正对跑轮和经常开关的位置。</p></div></div>
+<div class="setup-step"><span class="setup-num">03</span><div><b>跑轮周围留足空间</b><p>使用实心跑面，转动时不能碰到垫料、木桥或笼壁，小熊奔跑时背部应自然舒展。</p></div></div>
+<div class="setup-step"><span class="setup-num">04</span><div><b>最后补上沙浴与觅食点</b><p>沙浴盆放在容易观察和清理的位置，主粮可以少量散撒，增加寻找食物的乐趣。</p></div></div>
+</div>
+<aside class="cage-tips">
+<b>布置前的小提醒</b>
+<ul>
+<li>重物和陶瓷用品要放稳，避免压塌下方隧道。</li>
+<li>少用棉窝、香味垫料和缝隙过小的装饰品。</li>
+<li>新布置完成后先观察几晚，再按小熊习惯调整。</li>
+</ul>
+</aside>
+</main>
+</div>
+<div class="page" id="health">
+<div class="subhero">
+<span class="kicker">HEALTH & WELLNESS</span>
+<h1>健康科普</h1>
+<p>学习观察与基础照护，为就医沟通做好准备。</p>
+</div>
+<div class="list">
+<div class="listitem">
+<span class="icon">❀</span>
+<div>
+<b>常见病症识别</b>
+<small>留意食欲、体重、排泄与精神状态</small>
+</div>
+</div>
+<div class="listitem">
+<span class="icon">＋</span>
+<div>
+<b>应急护理</b>
+<small>突发情况的安全处理与就医准备</small>
+</div>
+</div>
+<div class="listitem">
+<span class="icon">⌖</span>
+<div>
+<b>就医参考</b>
+<small>如何寻找异宠兽医及准备病情记录</small>
+</div>
+</div>
+<div class="listitem">
+<span class="icon">◌</span>
+<div>
+<b>体重管理</b>
+<small>定期称重并观察长期变化</small>
+</div>
+</div>
+<div class="listitem">
+<span class="icon">☼</span>
+<div>
+<b>老年金丝熊养护</b>
+<small>为年长小熊调整环境与日常照料</small>
+</div>
+</div>
+</div>
+<div class="disclaimer">温馨提示：本站内容仅用于健康科普与信息参考，不能替代异宠兽医的诊断和治疗。若出现急症或持续不适，请尽快就医。</div>
+</div>
+<div class="page" id="memorial">
+<div class="subhero">
+<span class="kicker">IN LOVING MEMORY</span>
+<h1>小熊纪念馆</h1>
+<p>有些陪伴会留在心里很久很久。<br>在这里，为珍贵的相遇留一处温柔位置。</p>
+</div>
+<div class="section">
+<div class="card" style="text-align:center;padding:28px">
+<div style="font-size:34px;color:#858044">⚘</div>
+<h3>为小熊申请纪念位置</h3>
+<p>写下寄语，上传照片，收藏一起生活的时光。</p>
+<button class="menu" style="margin-top:15px" onclick="alert('纪念申请功能原型')">创建纪念页　→</button>
+</div>
+</div>
+<div class="list">
+<div class="listitem">
+<span class="icon">♡</span>
+<div>
+<b>写一段纪念寄语</b>
+<small>把想念和感谢好好说给它听</small>
+</div>
+</div>
+<div class="listitem">
+<span class="icon">▧</span>
+<div>
+<b>上传照片留念</b>
+<small>珍藏那些温暖的生活片段</small>
+</div>
+</div>
+</div>
+</div>
+<nav class="tabs">
+<button class="tab active" data-page="home">
+<span>⌂</span>首页</button>
+<button class="tab" data-page="care">
+<span>♡</span>照料</button>
+<button class="tab" data-page="health">
+<span>❀</span>健康</button>
+<button class="tab" data-page="memorial">
+<span>⚘</span>纪念</button>
+</nav>
+</div>
+<script>document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"}
+);function saveCheckin(){let d={checks:[...document.querySelectorAll("#checkin .check")].map(x=>x.checked),note:document.getElementById("dailyNote").value,food:document.querySelector(".foodnote").value}
+;localStorage.setItem("hamster-checkin-"+new Date().toISOString().slice(0,10),JSON.stringify(d));document.getElementById("savedMsg").textContent="今天的照料记录已保存 ✓"}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'}
+)}
+function toggleCare(button){const item=button.closest('.care-item'),willOpen=!item.classList.contains('open');document.querySelectorAll('.care-item').forEach(row=>{row.classList.remove('open');row.querySelector('.care-toggle').setAttribute('aria-expanded','false')});if(willOpen){item.classList.add('open');button.setAttribute('aria-expanded','true')}}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.page));</script>
+</body>
+</html>
+
+
+
+
+
