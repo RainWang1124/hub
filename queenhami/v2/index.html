@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe5d5">
-<title>金丝熊queen</title>
+<meta name="description" content="金丝熊 queen：写给养熊新手的照护指南，含今日照料打卡、笼子布置参考、健康观察要点与小熊纪念馆。">
+<meta name="color-scheme" content="light">
+<title>金丝熊 queen｜照料打卡与笼子布置</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23efdcb4'/%3E%3Ccircle cx='11' cy='14' r='2.6' fill='%234b3023'/%3E%3Ccircle cx='21' cy='14' r='2.6' fill='%234b3023'/%3E%3Cellipse cx='16' cy='20' rx='4.2' ry='3' fill='%23c99258'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="金丝熊 queen｜照料打卡与笼子布置">
+<meta property="og:description" content="写给养熊新手的照护指南：今日照料打卡、笼子布置参考、健康观察与小熊纪念馆。">
+<meta property="og:url" content="https://rainwang1124.github.io/hub/queenhami/v2/">
+<meta property="og:image" content="https://rainwang1124.github.io/hub/queenhami/v2/assets/hamster-strawberry.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--cream:#f1e8da;--paper:#fbf7ef;--tan:#dfcfb4;--brown:#634a39;--olive:#858044;--line:#8d825d;--ink:#392f27;--muted:#897e70}
 *{box-sizing:border-box}
@@ -174,6 +183,42 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 .app{box-shadow:0 10px 40px #5a453226;border-radius:30px}
 }
 
+/* 导航与表单浮层 */
+.sheet{position:fixed;inset:0;z-index:30;display:grid;align-items:end;justify-items:center}
+.sheet[hidden]{display:none}
+.sheet-backdrop{position:absolute;inset:0;background:#3f2a2066}
+.sheet-panel{position:relative;width:min(100%,520px);max-height:88dvh;overflow:auto;background:#fffdf8;border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #3f2a2026;display:grid;gap:9px;animation:sheet-up .18s ease-out}
+.sheet-panel form{display:grid;gap:2px}
+@keyframes sheet-up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#8b7a6d;padding:2px 4px 6px}
+.sheet-head button{border:0;background:#f4e6c7;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;color:#4b3023;cursor:pointer}
+.sheet-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff8e9;border-radius:16px;padding:13px 15px;font-family:inherit;font-size:15px;color:#443027;text-align:left;cursor:pointer}
+.sheet-item span{font-size:18px;color:#a96f32;width:22px;text-align:center}
+
+/* 纪念馆 */
+.memorial-list{display:grid;gap:11px;padding:0 20px}
+.memorial-card{background:#fffdf8;border-radius:20px;box-shadow:0 6px 18px #624b3010;padding:16px 17px;position:relative}
+.memorial-card h3{margin:0 62px 8px 0;font-size:16px;color:#432d23;font-family:"YouYuan","幼圆",sans-serif;font-weight:400}
+.memorial-card p{margin:0;font-size:12px;font-weight:600;color:#77685c;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+.memorial-card time{display:block;margin-top:9px;font-size:10px;color:#a1928a}
+.memorial-card img{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin:0 0 10px}
+.memorial-del{position:absolute;right:12px;top:12px;border:0;background:#f4e6c7;color:#7a5a3f;border-radius:999px;padding:5px 10px;font-size:11px;font-family:inherit;cursor:pointer}
+.memorial-empty{padding:2px 20px 6px;font-size:12px;color:#9a8c80}
+#memorialError{color:#a3452f;font-weight:700;padding:0}
+
+/* 纪念页表单 */
+.field{display:block;margin:0 0 12px}
+.field>span{display:block;font-size:12px;font-weight:700;color:#5c463a;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1px solid #e5d9c4;background:#fffdf8;border-radius:13px;padding:11px 12px;font-family:inherit;font-size:13px;color:#3f2e25}
+.field textarea{min-height:96px;resize:vertical}
+.field small{display:block;margin-top:5px;font-size:10px;color:#9a8c80}
+.form-actions{display:flex;gap:9px;margin-top:4px}
+.form-actions button{flex:1;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;cursor:pointer}
+.btn-primary{background:#e8c88f;color:#4b3023;font-weight:700}
+.btn-ghost{background:#f4e6c7;color:#6d5646}
+
+#savedMsg{font-size:12px;color:#8a6a44;font-weight:600;min-height:1.2em;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -181,7 +226,7 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 <header>
 <div class="brand">金丝熊<span> queen</span>
 </div>
-<button class="menu">☰　菜单</button>
+<button class="menu" type="button" aria-haspopup="dialog" aria-controls="menuSheet" onclick="openMenu()">☰　菜单</button>
 </header>
 <div class="page active" id="home">
 <section class="hero">
@@ -245,7 +290,7 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 </div>
 <div class="article">
 <div class="thumb photo-thumb">
-<img src="assets/hamster-strawberry.png" alt="小动物吃草莓">
+<img src="assets/hamster-strawberry.png" alt="小动物吃草莓" loading="lazy" decoding="async">
 </div>
 <div>
 <b>金丝熊的日常饮食小笔记</b>
@@ -277,8 +322,8 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 <div class="formrow" style="display:block;width:100%;margin:18px 0 14px">今日备注<textarea id="dailyNote" rows="4" style="display:block;width:100%;height:110px;background:#fff;margin-top:10px;padding:12px;border:1px solid #ded3c1;border-radius:8px;box-sizing:border-box" placeholder="记下今天的小发现…">
 </textarea>
 </div>
-<button class="menu" style="display:block;width:100%;margin:18px 0 30px;padding:13px" onclick="saveCheckin()">保存</button>
-<p id="savedMsg">
+<button class="menu" type="button" style="display:block;width:100%;margin:18px 0 30px;padding:13px" onclick="saveCheckin()">保存</button>
+<p id="savedMsg" role="status" aria-live="polite">
 </p>
 </div>
 </div>
@@ -360,9 +405,9 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 <h2>布置灵感</h2><span>COZY HOME IDEAS</span>
 </div>
 <div class="cage-gallery">
-<figure class="cage-photo"><img src="assets/cage-natural-1.jpg" alt="自然原木风金丝熊笼舍布置"><figcaption>丰富探索区</figcaption></figure>
-<figure class="cage-photo"><img src="assets/cage-natural-2.jpg" alt="深垫料和木屋组成的金丝熊笼舍"><figcaption>深垫料区</figcaption></figure>
-<figure class="cage-photo"><img src="assets/cage-natural-3.jpg" alt="带沙浴和躲避屋的自然风笼舍"><figcaption>沙浴觅食区</figcaption></figure>
+<figure class="cage-photo"><img src="assets/cage-natural-1.jpg" alt="自然原木风金丝熊笼舍布置" loading="lazy" decoding="async"><figcaption>丰富探索区</figcaption></figure>
+<figure class="cage-photo"><img src="assets/cage-natural-2.jpg" alt="深垫料和木屋组成的金丝熊笼舍" loading="lazy" decoding="async"><figcaption>深垫料区</figcaption></figure>
+<figure class="cage-photo"><img src="assets/cage-natural-3.jpg" alt="带沙浴和躲避屋的自然风笼舍" loading="lazy" decoding="async"><figcaption>沙浴觅食区</figcaption></figure>
 </div>
 <p class="photo-credit">照片仅作布置灵感参考，来源：<a href="https://www.hamsterwelfare.com/" target="_blank" rel="noreferrer">Hamster Welfare</a></p>
 
@@ -401,35 +446,35 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 </div>
 <div class="list">
 <div class="listitem">
-<span class="icon">❀</span>
+<span class="icon" aria-hidden="true">❀</span>
 <div>
 <b>常见病症识别</b>
 <small>留意食欲、体重、排泄与精神状态</small>
 </div>
 </div>
 <div class="listitem">
-<span class="icon">＋</span>
+<span class="icon" aria-hidden="true">＋</span>
 <div>
 <b>应急护理</b>
 <small>突发情况的安全处理与就医准备</small>
 </div>
 </div>
 <div class="listitem">
-<span class="icon">⌖</span>
+<span class="icon" aria-hidden="true">⌖</span>
 <div>
 <b>就医参考</b>
 <small>如何寻找异宠兽医及准备病情记录</small>
 </div>
 </div>
 <div class="listitem">
-<span class="icon">◌</span>
+<span class="icon" aria-hidden="true">◌</span>
 <div>
 <b>体重管理</b>
 <small>定期称重并观察长期变化</small>
 </div>
 </div>
 <div class="listitem">
-<span class="icon">☼</span>
+<span class="icon" aria-hidden="true">☼</span>
 <div>
 <b>老年金丝熊养护</b>
 <small>为年长小熊调整环境与日常照料</small>
@@ -446,30 +491,17 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 </div>
 <div class="section">
 <div class="card" style="text-align:center;padding:28px">
-<div style="font-size:34px;color:#858044">⚘</div>
+<div style="font-size:34px;color:#858044" aria-hidden="true">⚘</div>
 <h3>为小熊申请纪念位置</h3>
-<p>写下寄语，上传照片，收藏一起生活的时光。</p>
-<button class="menu" style="margin-top:15px" onclick="alert('纪念申请功能原型')">创建纪念页　→</button>
+<p>写下寄语，留一张照片，收藏一起生活的时光。</p>
+<button class="menu" type="button" style="margin-top:15px" onclick="openMemorialForm()">创建纪念页　→</button>
 </div>
 </div>
-<div class="list">
-<div class="listitem">
-<span class="icon">♡</span>
-<div>
-<b>写一段纪念寄语</b>
-<small>把想念和感谢好好说给它听</small>
+<div class="memorial-list" id="memorialList"></div>
+<p class="memorial-empty" id="memorialEmpty">还没有纪念页。写下的内容只保存在这台设备的浏览器里。</p>
 </div>
-</div>
-<div class="listitem">
-<span class="icon">▧</span>
-<div>
-<b>上传照片留念</b>
-<small>珍藏那些温暖的生活片段</small>
-</div>
-</div>
-</div>
-</div>
-<nav class="tabs">
+
+<nav class="tabs" aria-label="主导航">
 <button class="tab active" data-page="home">
 <span>⌂</span>首页</button>
 <button class="tab" data-page="care">
@@ -480,13 +512,482 @@ body,button,input,textarea{font-family:"YouYuan","幼圆","Microsoft YaHei UI",s
 <span>⚘</span>纪念</button>
 </nav>
 </div>
-<script>document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"}
-);function saveCheckin(){let d={checks:[...document.querySelectorAll("#checkin .check")].map(x=>x.checked),note:document.getElementById("dailyNote").value,food:document.querySelector(".foodnote").value}
-;localStorage.setItem("hamster-checkin-"+new Date().toISOString().slice(0,10),JSON.stringify(d));document.getElementById("savedMsg").textContent="今天的照料记录已保存 ✓"}
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'}
-)}
-function toggleCare(button){const item=button.closest('.care-item'),willOpen=!item.classList.contains('open');document.querySelectorAll('.care-item').forEach(row=>{row.classList.remove('open');row.querySelector('.care-toggle').setAttribute('aria-expanded','false')});if(willOpen){item.classList.add('open');button.setAttribute('aria-expanded','true')}}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.page));</script>
+<div class="sheet" id="menuSheet" hidden>
+<div class="sheet-backdrop" onclick="closeMenu()"></div>
+<div class="sheet-panel" role="dialog" aria-modal="true" aria-label="页面导航">
+<div class="sheet-head"><span>去往</span><button type="button" onclick="closeMenu()">关闭</button></div>
+<button class="sheet-item" type="button" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>首页</button>
+<button class="sheet-item" type="button" data-page="checkin" onclick="go('checkin')"><span aria-hidden="true">✓</span>今日照料打卡</button>
+<button class="sheet-item" type="button" data-page="care" onclick="go('care')"><span aria-hidden="true">♡</span>日常照料</button>
+<button class="sheet-item" type="button" data-page="cage" onclick="go('cage')"><span aria-hidden="true">▤</span>笼子布置</button>
+<button class="sheet-item" type="button" data-page="health" onclick="go('health')"><span aria-hidden="true">❀</span>健康科普</button>
+<button class="sheet-item" type="button" data-page="memorial" onclick="go('memorial')"><span aria-hidden="true">⚘</span>小熊纪念馆</button>
+</div>
+</div>
+
+<div class="sheet" id="memorialSheet" hidden>
+<div class="sheet-backdrop" onclick="closeMemorialForm()"></div>
+<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="memorialFormTitle">
+<div class="sheet-head"><span id="memorialFormTitle">新的纪念页</span><button type="button" onclick="closeMemorialForm()">取消</button></div>
+<form id="memorialForm" novalidate onsubmit="submitMemorial(event)">
+<label class="field"><span>它的名字</span><input id="memorialName" type="text" maxlength="20" autocomplete="off" placeholder="例如：小熊 queen"></label>
+<label class="field"><span>想说的话</span><textarea id="memorialText" maxlength="240" placeholder="写一段想念和感谢…"></textarea><small>240 字以内，只保存在这台设备</small></label>
+<label class="field"><span>照片（可选）</span><input id="memorialPhoto" type="file" accept="image/*"><small>600KB 以内的图片</small></label>
+<p class="memorial-empty" id="memorialError" role="alert"></p>
+<div class="form-actions">
+<button class="btn-ghost" type="button" onclick="closeMemorialForm()">取消</button>
+<button class="btn-primary" type="submit">保存纪念</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PAGES = {
+    home: { title: "金丝熊 queen｜照料打卡与笼子布置", tab: "home" },
+    checkin: { title: "今日照料打卡｜金丝熊 queen", tab: null },
+    care: { title: "日常照料｜金丝熊 queen", tab: "care" },
+    cage: { title: "笼子布置｜金丝熊 queen", tab: "care" },
+    health: { title: "健康科普｜金丝熊 queen", tab: "health" },
+    memorial: { title: "小熊纪念馆｜金丝熊 queen", tab: "memorial" }
+  };
+  var CHECKIN_PREFIX = "hamster-checkin-";
+  var MEMORIAL_KEY = "hamster-memorials";
+  var MEMORIAL_PHOTO_LIMIT = 600 * 1024;
+
+  var currentPage = null;
+  var currentDay = null;
+
+  function $(selector, root) {
+    return (root || document).querySelector(selector);
+  }
+
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+
+  function pad(value) {
+    return value < 10 ? "0" + value : String(value);
+  }
+
+  // 用本地日期分桶，避免 toISOString() 因时区把夜里 8 点后的记录算到第二天
+  function dayKey(date) {
+    var d = date || new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeJSON(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* ---------- 路由：用 hash 记住当前页，刷新和返回键都可用 ---------- */
+
+  function showPage(id) {
+    if (!PAGES[id]) {
+      id = "home";
+    }
+    var tabTarget = PAGES[id].tab;
+    $$(".page").forEach(function (page) {
+      page.classList.toggle("active", page.id === id);
+    });
+    $$(".tab").forEach(function (tab) {
+      var active = tab.dataset.page === tabTarget;
+      tab.classList.toggle("active", active);
+      if (active) {
+        tab.setAttribute("aria-current", "page");
+      } else {
+        tab.removeAttribute("aria-current");
+      }
+    });
+    $$(".sheet-item").forEach(function (item) {
+      item.removeAttribute("aria-current");
+    });
+    var menuItem = $('.sheet-item[data-page="' + id + '"]');
+    if (menuItem) {
+      menuItem.setAttribute("aria-current", "page");
+    }
+    document.title = PAGES[id].title;
+    currentPage = id;
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+  }
+
+  function go(id) {
+    if (!PAGES[id]) {
+      return;
+    }
+    closeMenu();
+    if (location.hash === "#" + id) {
+      showPage(id);
+      return;
+    }
+    location.hash = id;
+  }
+
+  function syncFromHash() {
+    showPage((location.hash || "").replace("#", ""));
+  }
+
+  /* ---------- 顶部菜单 ---------- */
+
+  var lastFocused = null;
+
+  function openMenu() {
+    var sheet = $("#menuSheet");
+    if (!sheet) {
+      return;
+    }
+    lastFocused = document.activeElement;
+    sheet.hidden = false;
+    var first = $(".sheet-item", sheet);
+    if (first) {
+      first.focus();
+    }
+    document.addEventListener("keydown", onGlobalKeydown);
+  }
+
+  function closeMenu() {
+    var sheet = $("#menuSheet");
+    if (!sheet || sheet.hidden) {
+      return;
+    }
+    sheet.hidden = true;
+    document.removeEventListener("keydown", onGlobalKeydown);
+    if (lastFocused && lastFocused.focus) {
+      lastFocused.focus();
+    }
+  }
+
+  function onGlobalKeydown(event) {
+    if (event.key === "Escape") {
+      closeMenu();
+      closeMemorialForm();
+    }
+  }
+
+  /* ---------- 今日照料打卡 ---------- */
+
+  function checkinFields() {
+    return {
+      boxes: $$("#checkin .check"),
+      food: $(".foodnote"),
+      note: $("#dailyNote"),
+      message: $("#savedMsg"),
+      label: $("#todayLabel")
+    };
+  }
+
+  function renderToday() {
+    var fields = checkinFields();
+    if (fields.label) {
+      fields.label.textContent = new Date().toLocaleDateString("zh-CN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      });
+    }
+  }
+
+  function loadCheckin() {
+    var fields = checkinFields();
+    currentDay = dayKey();
+    var saved = readJSON(CHECKIN_PREFIX + currentDay, null);
+    fields.boxes.forEach(function (box, index) {
+      box.checked = !!(saved && saved.checks && saved.checks[index]);
+    });
+    fields.food.value = (saved && saved.food) || "";
+    fields.note.value = (saved && saved.note) || "";
+    if (fields.message) {
+      fields.message.textContent = saved ? "已载入今天保存过的记录，改完记得再存一次" : "";
+    }
+  }
+
+  function saveCheckin() {
+    var fields = checkinFields();
+    var payload = {
+      checks: fields.boxes.map(function (box) {
+        return box.checked;
+      }),
+      food: fields.food.value.trim(),
+      note: fields.note.value.trim(),
+      savedAt: new Date().toISOString()
+    };
+    var ok = writeJSON(CHECKIN_PREFIX + dayKey(), payload);
+    if (fields.message) {
+      fields.message.textContent = ok
+        ? "今天的照料记录已保存 ✓"
+        : "保存失败：这个浏览器不允许写入本地存储";
+    }
+  }
+
+  // 跨天后把页面上的日期和勾选重置
+  function checkDayChange() {
+    if (!currentDay || currentDay === dayKey()) {
+      return;
+    }
+    renderToday();
+    loadCheckin();
+  }
+
+  /* ---------- 小熊纪念馆 ---------- */
+
+  function getMemorials() {
+    var list = readJSON(MEMORIAL_KEY, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function formatDate(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) {
+      return "";
+    }
+    return date.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function renderMemorials() {
+    var wrap = $("#memorialList");
+    if (!wrap) {
+      return;
+    }
+    var items = getMemorials();
+    var empty = $("#memorialEmpty");
+    if (empty) {
+      empty.hidden = items.length > 0;
+    }
+    wrap.textContent = "";
+
+    items.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "memorial-card";
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "memorial-del";
+      remove.textContent = "删除";
+      remove.addEventListener("click", function () {
+        if (!window.confirm("删除「" + item.name + "」的这条纪念？")) {
+          return;
+        }
+        writeJSON(
+          MEMORIAL_KEY,
+          getMemorials().filter(function (entry) {
+            return entry.id !== item.id;
+          })
+        );
+        renderMemorials();
+      });
+      card.appendChild(remove);
+
+      if (item.photo) {
+        var photo = document.createElement("img");
+        photo.src = item.photo;
+        photo.alt = item.name + " 的照片";
+        photo.loading = "lazy";
+        card.appendChild(photo);
+      }
+
+      var name = document.createElement("h3");
+      name.textContent = item.name;
+      card.appendChild(name);
+
+      var text = document.createElement("p");
+      text.textContent = item.text;
+      card.appendChild(text);
+
+      var time = document.createElement("time");
+      time.dateTime = item.date;
+      time.textContent = formatDate(item.date);
+      card.appendChild(time);
+
+      wrap.appendChild(card);
+    });
+  }
+
+  function openMemorialForm() {
+    var sheet = $("#memorialSheet");
+    if (!sheet) {
+      return;
+    }
+    var form = $("#memorialForm");
+    if (form) {
+      form.reset();
+    }
+    var error = $("#memorialError");
+    if (error) {
+      error.textContent = "";
+    }
+    lastFocused = document.activeElement;
+    sheet.hidden = false;
+    document.addEventListener("keydown", onGlobalKeydown);
+    var firstField = $("#memorialName");
+    if (firstField) {
+      firstField.focus();
+    }
+  }
+
+  function closeMemorialForm() {
+    var sheet = $("#memorialSheet");
+    if (!sheet || sheet.hidden) {
+      return;
+    }
+    sheet.hidden = true;
+    document.removeEventListener("keydown", onGlobalKeydown);
+    if (lastFocused && lastFocused.focus) {
+      lastFocused.focus();
+    }
+  }
+
+  function storeMemorial(entry, error) {
+    var list = getMemorials();
+    list.unshift(entry);
+    if (!writeJSON(MEMORIAL_KEY, list)) {
+      error.textContent = "本地存储空间不足，换一张小一点的照片再试。";
+      return false;
+    }
+    renderMemorials();
+    return true;
+  }
+
+  function submitMemorial(event) {
+    event.preventDefault();
+    var error = $("#memorialError");
+    var nameInput = $("#memorialName");
+    var textInput = $("#memorialText");
+    var photoInput = $("#memorialPhoto");
+    var name = nameInput.value.trim();
+    var text = textInput.value.trim();
+    var file = photoInput.files && photoInput.files[0];
+    error.textContent = "";
+
+    if (!name) {
+      error.textContent = "先给这只小熊起个名字。";
+      nameInput.focus();
+      return;
+    }
+    if (!text) {
+      error.textContent = "写一句想对它说的话。";
+      textInput.focus();
+      return;
+    }
+
+    var entry = {
+      id: "m" + Date.now(),
+      name: name,
+      text: text,
+      date: new Date().toISOString(),
+      photo: ""
+    };
+
+    if (!file) {
+      if (storeMemorial(entry, error)) {
+        closeMemorialForm();
+      }
+      return;
+    }
+
+    if (file.size > MEMORIAL_PHOTO_LIMIT) {
+      error.textContent = "照片请控制在 600KB 以内，压缩后再试。";
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      entry.photo = String(reader.result || "");
+      if (storeMemorial(entry, error)) {
+        closeMemorialForm();
+      }
+    };
+    reader.onerror = function () {
+      error.textContent = "照片读取失败，换一张试试。";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- 照料页折叠 ---------- */
+
+  function toggleCare(button) {
+    var item = button.closest(".care-item");
+    if (!item) {
+      return;
+    }
+    var willOpen = !item.classList.contains("open");
+    $$(".care-item").forEach(function (row) {
+      row.classList.remove("open");
+      var toggle = $(".care-toggle", row);
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (willOpen) {
+      item.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  /* ---------- 启动 ---------- */
+
+  function init() {
+    renderToday();
+    loadCheckin();
+    renderMemorials();
+    syncFromHash();
+
+    $$(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        go(tab.dataset.page);
+      });
+    });
+
+    window.addEventListener("hashchange", syncFromHash);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        checkDayChange();
+      }
+    });
+    window.setInterval(checkDayChange, 60 * 1000);
+  }
+
+  // 内联 onclick 需要这些函数挂在 window 上
+  window.go = go;
+  window.saveCheckin = saveCheckin;
+  window.toggleCare = toggleCare;
+  window.openMenu = openMenu;
+  window.closeMenu = closeMenu;
+  window.openMemorialForm = openMemorialForm;
+  window.closeMemorialForm = closeMemorialForm;
+  window.submitMemorial = submitMemorial;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
 </body>
 </html>
 
